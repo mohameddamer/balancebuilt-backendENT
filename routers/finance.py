@@ -1,0 +1,43 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from database import SessionLocal
+import crud
+router = APIRouter()
+def get_db():
+    db = SessionLocal(); 
+    try: yield db
+    finally: db.close()
+@router.get('/gl_accounts')
+def gl_accounts(db: Session = Depends(get_db)): return crud.list_gl_accounts(db)
+@router.post('/gl_accounts')
+def add_gl_account(payload: dict, db: Session = Depends(get_db)): return crud.create_gl_account(db, payload)
+@router.get('/journal_entries')
+def journal_entries(db: Session = Depends(get_db)): return crud.list_journal_entries(db)
+@router.post('/journal_entries')
+def add_journal_entry(payload: dict, db: Session = Depends(get_db)): return crud.create_journal_entry(db, payload)
+@router.get('/ap')
+def ap(db: Session = Depends(get_db)): return crud.list_ap(db)
+@router.post('/ap')
+def add_ap(payload: dict, db: Session = Depends(get_db)): return crud.create_ap(db, payload)
+@router.get('/ar')
+def ar(db: Session = Depends(get_db)): return crud.list_ar(db)
+@router.post('/ar')
+def add_ar(payload: dict, db: Session = Depends(get_db)): return crud.create_ar(db, payload)
+@router.get('/cash_accounts')
+def cash_accounts(db: Session = Depends(get_db)): return crud.list_cash_accounts(db)
+@router.post('/cash_accounts')
+def add_cash_account(payload: dict, db: Session = Depends(get_db)): return crud.create_cash_account(db, payload)
+@router.get('/budgets')
+def budgets(db: Session = Depends(get_db)): return crud.list_budgets(db)
+@router.get('/fixed_assets')
+def fixed_assets(db: Session = Depends(get_db)): return crud.list_fixed_assets(db)
+@router.get('/cost_centers')
+def cost_centers(db: Session = Depends(get_db)): return crud.list_cost_centers(db)
+@router.get('/tax_records')
+def tax_records(db: Session = Depends(get_db)): return crud.list_tax_records(db)
+@router.get('/pl_snapshots')
+def pl_snapshots(db: Session = Depends(get_db)): return crud.list_pl_snapshots(db)
+@router.post('/pl_snapshots')
+def add_pl_snapshot(payload: dict, db: Session = Depends(get_db)): return crud.create_pl_snapshot(db, payload)
+@router.get('/kpis')
+def kpis(db: Session = Depends(get_db)): return crud.list_kpis(db)
